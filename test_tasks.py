@@ -52,6 +52,18 @@ class TestTask(unittest.TestCase):
     def test_10_show_info(self):
         self.task.show_info()
 
+    def test_25_update_description_valid(self):
+            self.task.update_description("New review OOP")
+            self.assertEqual(self.task.description, "New review OOP")
+    
+    def test_26_update_description_empty(self):
+        with self.assertRaises(ValueError):
+            self.task.update_description("")
+
+    def test_27_update_description_whitespace(self):
+        with self.assertRaises(ValueError):
+            self.task.update_description("   ")
+
 
 class TestTaskManager(unittest.TestCase):
 

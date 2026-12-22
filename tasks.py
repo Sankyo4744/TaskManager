@@ -29,6 +29,13 @@ class Task:
     def show_info(self):
         print(f"Esta es la informacion que tiene la tarea. ID: {self.id}, Titulo: {self.title}, Descripcion: {self.description}, Prioridad: {self.priority}, Completada: {self.completed}")
 
+    def update_description(self, new_description):
+        new_description = new_description.strip(" ")
+        if len(new_description) <= 0:
+            raise ValueError("Cantidad no valida")
+        else:
+            self.description = new_description
+
 class TaskManager:
     def __init__(self):
         self.task = []
