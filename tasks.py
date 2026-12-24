@@ -32,7 +32,11 @@ class Task:
     def update_description(self, new_description):
         new_description = new_description.strip(" ")
         if len(new_description) <= 0:
+<<<<<<< HEAD
             raise ValueError("Task description must not be blank")
+=======
+            raise ValueError("Invalid task description")
+>>>>>>> feature/improve-validation
         else:
             self.description = new_description
 
