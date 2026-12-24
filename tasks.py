@@ -32,7 +32,7 @@ class Task:
     def update_description(self, new_description):
         new_description = new_description.strip(" ")
         if len(new_description) <= 0:
-            raise ValueError("Cantidad no valida")
+            raise ValueError("Task description must not be blank")
         else:
             self.description = new_description
 
