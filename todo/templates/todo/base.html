@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskManager{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-1: #0f0c29;
+            --bg-2: #302b63;
+            --bg-3: #24243e;
+            --accent-1: #7f5af0;
+            --accent-2: #2cb67d;
+            --text: #f4f4f8;
+            --text-muted: #b8b8d1;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--accent-1));
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient-shift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Esferas decorativas flotando de fondo */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: var(--accent-1);
+            top: -120px;
+            left: -120px;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 360px;
+            height: 360px;
+            background: var(--accent-2);
+            bottom: -100px;
+            right: -100px;
+            animation: float 14s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50%      { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        header,
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .project-title {
+            font-size: clamp(3rem, 12vw, 7rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            background: linear-gradient(90deg, #ffffff, #a78bfa, #2cb67d, #ffffff);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: title-shine 6s linear infinite;
+            text-shadow: 0 10px 40px rgba(127, 90, 240, 0.35);
+        }
+
+        @keyframes title-shine {
+            to { background-position: 300% center; }
+        }
+
+        .project-subtitle {
+            margin-top: 1rem;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+
+        main {
+            background: rgba(15, 12, 41, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        a {
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body,
+            body::before,
+            body::after,
+            .project-title {
+                animation: none;
+            }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1 class="project-title">TaskManager</h1>
+        <p class="project-subtitle">Administrador de tareas</p>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<h1>Tareas</h1>
+{% for task in tasks %}
+    <h2>{{task.title}}</h2>
+    <p>{{task.description}}</p>
+    <p>{{task.get_priority_display}}</p>
+    {% if not task.completed %}
+        <p>No esta completa</p>
+    {% else %}
+        <p>La tarea esta completa</p>
+    {% endif %}
+{%empty%}
+    <p>No hay tareas</p>
+{%endfor%}
+
