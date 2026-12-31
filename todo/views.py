@@ -1,3 +1,6 @@
 from django.shortcuts import render
+from todo.models import Task
 
-# Create your views here.
+def get_task(request):
+    tasks = Task.objects.all()
+    return render(request, "todo/task_list.html", {"tasks": tasks})

@@ -17,8 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from config.views import nombre
+from todo.views import get_task
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', nombre),
+    path('tareas/', get_task),
 ]
